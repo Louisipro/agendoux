@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agendoux, prépare demain dès ce soir</title>
+<meta name="description" content="Chaque soir à 19 h, prépare ta journée de demain en deux minutes : rendez-vous, tâches, dépenses. Sur iPhone.">
+<meta name="theme-color" content="#eaf1fc">
+<meta property="og:title" content="Agendoux">
+<meta property="og:description" content="Demain se prépare ce soir. Sur iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://louisipro.github.io/agendoux/assets/partage.png?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone-64.png">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<link rel="preload" href="assets/rounded-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="accueil">
+  <canvas class="arriere" aria-hidden="true"></canvas>
+  <main>
+    <h1>Agendoux</h1>
+    <!-- Quand l'app est en ligne : mets son numéro Apple dans data-app-id, par exemple data-app-id="1234567890" -->
+    <span id="app-store" class="bouton" data-app-id="">Bientôt sur l’App Store</span>
+  </main>
+  <canvas class="avant" aria-hidden="true"></canvas>
+  <nav class="liens" aria-label="Informations">
+    <a href="confidentialite.html">Confidentialité</a>
+    <a href="assistance.html">Assistance</a>
+    <a href="mentions-legales.html">Mentions légales</a>
+  </nav>
+</div>
+<script>
+  const bouton = document.getElementById("app-store");
+  const id = bouton.dataset.appId.trim();
+  if (/^\d+$/.test(id)) {
+    const lien = document.createElement("a");
+    lien.className = "bouton";
+    lien.href = `https://apps.apple.com/fr/app/id${id}`;
+    lien.textContent = "Disponible sur l’App Store";
+    bouton.replaceWith(lien);
+  }
+</script>
+<script src="anneau.js?v=1" defer></script>
+</body>
+</html>

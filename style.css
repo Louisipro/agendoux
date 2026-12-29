@@ -1,0 +1,78 @@
+@font-face { font-family: Rounded; font-weight: 500; font-display: swap; src: url(assets/rounded-500.woff2) format("woff2"); }
+@font-face { font-family: Rounded; font-weight: 800; font-display: swap; src: url(assets/rounded-800.woff2) format("woff2"); }
+
+:root {
+  --encre: #3f2e40;
+  --ciel: #dbe7fa;
+  --miel: #f9e8bf;
+  --lilas: #e9dff5;
+  --marge: clamp(20px, 5vw, 80px);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond, var(--ciel)); color: var(--encre); font: 500 18px/1.65 Rounded, ui-rounded, system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--encre); outline-offset: 4px; border-radius: 8px; }
+h1, h2 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
+
+.nb { white-space: nowrap; }
+.liens { display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 2.4vw, 32px); font-size: 16px; }
+.liens a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.liens a:hover, .liens a[aria-current] { text-decoration: underline; }
+
+/* Accueil : tout tient dans l'écran, rien à faire défiler */
+.accueil {
+  height: 100vh; height: 100dvh; min-height: 300px; position: relative; overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(60vmax 60vmax at 4% 104%, #bcd3fb 0%, #bcd3fb00 100%),
+    radial-gradient(56vmax 56vmax at 100% 96%, #ffe3a8 0%, #ffe3a800 100%),
+    radial-gradient(70vmax 50vmax at 72% -8%, #d8c4f3 0%, #d8c4f300 100%),
+    #f6f7fd;
+}
+.accueil canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.accueil .avant { z-index: 2; }
+.accueil h1 {
+  position: absolute; z-index: 1; left: 50%; top: 40.5%; transform: translate(-50%, -50%);
+  margin: 0; font-size: min(15vw, 24.5vh); line-height: 1; letter-spacing: -0.045em; white-space: nowrap;
+}
+.accueil .liens { position: absolute; z-index: 3; inset: auto 0 0 0; justify-content: center; padding: 0 20px max(12px, env(safe-area-inset-bottom)); font-size: 15px; }
+
+.bouton {
+  position: absolute; z-index: 3; left: 50%; bottom: clamp(68px, 13vh, 128px); transform: translateX(-50%);
+  display: inline-flex; align-items: center; min-height: 64px; padding: 0 36px; border-radius: 99px;
+  font-weight: 800; font-size: 20px; line-height: 1.2; white-space: nowrap; text-decoration: none; color: var(--encre);
+  background: linear-gradient(#ffffffb3, #ffffff59);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: inset 0 1.5px 1px #fff, inset 0 -1px 1px #ffffffb3, inset 0 0 14px #ffffff80, 0 0 0 1px #3f2e4012, 0 18px 40px -12px #3f2e4040;
+  transition: transform 0.25s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+a.bouton:hover { transform: translateX(-50%) scale(1.04); }
+a.bouton:active { transform: translateX(-50%) scale(0.97); }
+
+@media (max-width: 420px) {
+  .accueil h1 { top: 43%; }
+  .accueil .liens { gap: 0 clamp(6px, 4vw, 18px); font-size: clamp(13px, 3.7vw, 15px); padding-inline: 14px; }
+  .bouton { padding: 0 28px; font-size: 18px; min-height: 60px; }
+}
+@media (max-height: 450px) {
+  .accueil h1 { top: 37%; font-size: min(15vw, 29vh); }
+  .bouton { bottom: 54px; min-height: 50px; font-size: 17px; padding: 0 26px; }
+}
+
+/* Pages de texte */
+.page { max-width: 760px; margin: 0 auto; padding: 28px clamp(20px, 5vw, 40px) 48px; }
+.marque { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; text-decoration: none; }
+.barre { display: flex; gap: 6px; margin-top: 12px; }
+.barre i { height: 14px; border-radius: 7px; background: #f7b48a; flex: 20; }
+.barre i:nth-child(2) { background: #8fb6ee; flex: 38; }
+.barre i:nth-child(3) { background: #b9a2e3; flex: 15; }
+.page h1 { font-size: clamp(38px, 8vw, 64px); margin: 48px 0 16px; }
+.page h2 { font-size: 26px; margin: 44px 0 8px; }
+.page p, .page ul { margin: 0 0 14px; }
+.page ul { padding-left: 1.2em; }
+.page li { margin-bottom: 6px; }
+.page a { overflow-wrap: anywhere; }
+.page footer { margin-top: 64px; }
